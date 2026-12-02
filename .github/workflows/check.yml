@@ -15,11 +15,13 @@ jobs:
   code:
     runs-on: ubuntu-24.04
     # Same Node line as the image; full image for openssl/git (Prisma, checkout).
-    container: node:22-bookworm
+    container: node:24-bookworm
     env:
       PUPPETEER_SKIP_DOWNLOAD: 'true'
     steps:
       - uses: actions/checkout@v7
+      # Yarn explicitly, as in the Containerfile (Node 25+ images ship without it).
+      - run: npm install -g --force yarn@1.22.22
       - run: yarn install --frozen-lockfile
       - run: yarn prisma generate
       - run: yarn typecheck

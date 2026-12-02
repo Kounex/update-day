@@ -1,4 +1,4 @@
-FROM node:22.23.5-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS base
+FROM node:24.22.3-slim@sha256:873f586f3794f52281bd039bf02c048a0be08fde619338f9941bad1eb6b34530 AS base
 
 # openssl will be a required package if base is updated to 18.16+ due to node:*-slim base distro change
 # https://github.com/prisma/prisma/issues/19729#issuecomment-1591270599
@@ -10,6 +10,10 @@ RUN apt-get update \
     && apt-get autoclean \
     && apt-get autoremove \
     && rm -rf /var/lib/apt/lists/*
+
+# Yarn 1, installed explicitly: Node 25+ images no longer bundle yarn or corepack, so
+# the build must not rely on the copy that node:24 still ships (same version, overwritten).
+RUN npm install -g --force yarn@1.22.22 && yarn --version
 
 # Puppeteer's own postinstall script downloads a Chrome build for every `yarn install`
 # it's part of. We don't need that in the dependencies/builder stages (their filesystem

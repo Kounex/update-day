@@ -1,6 +1,6 @@
 {
   "name": "update-day",
-  "version": "0.14.13",
+  "version": "0.15.0",
   "description": "A Discord bot to notify you about website changes",
   "repository": "git@github.com:Kounex/update-day.git",
   "author": "Kounex <r.schramowski@googlemail.com>",
@@ -9,7 +9,7 @@
   "types": "dts/types",
   "type": "module",
   "engines": {
-    "node": ">=22.0.0"
+    "node": ">=24.0.0"
   },
   "files": [
     "src"
@@ -34,7 +34,7 @@
   "devDependencies": {
     "@release-it/keep-a-changelog": "^8.0.1",
     "@types/debug": "^4.1.13",
-    "@types/node": "^22.20.7",
+    "@types/node": "^24.19.4",
     "@typescript-eslint/eslint-plugin": "^7.18.0",
     "@typescript-eslint/parser": "^7.18.0",
     "eslint": "^8.56.0",
