@@ -1,4 +1,6 @@
 data
+# prisma generate output (schema.prisma)
+src/generated
 .DS_Store
 dist
 dts

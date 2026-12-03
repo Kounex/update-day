@@ -51,3 +51,16 @@ jobs:
           echo "$out"
           echo "$out" | grep -q 'Database initialized.'
           echo "$out" | grep -q 'TokenInvalid'
+
+      # The app's own client (driver adapter + native better-sqlite3) against
+      # that database, through the default DATA_DIR URL.
+      - name: Query the database through the app's Prisma client
+        run: |
+          docker run --rm -v "$PWD/data:/data" update-day:check node --input-type=module -e "
+            const { prisma } = await import('/usr/app/dist/utils/db.js');
+            const n = await prisma.observe.count();
+            const m = await prisma.\$queryRaw\`SELECT COUNT(*) AS c FROM _prisma_migrations\`;
+            console.log('observes', n, 'migrations', m[0].c);
+            await prisma.\$disconnect();
+          "
+          test ! -e 'data/db.sqlite?socket_timeout=10&connection_limit=1'

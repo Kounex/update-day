@@ -10,6 +10,16 @@ environment variables and the dev setup are in `README.md`; release notes in `CH
 to `main` and every pull request, plus a real-Chrome smoke test and a fresh-database migration
 inside the built image. Dependabot patch updates merge only once that passes.
 
+## Prisma
+
+Prisma 7 (since 0.16.0): `schema.prisma` + `migrations/` at the root, CLI settings in
+`prisma.config.ts` (`DATABASE_URL` from the environment; Prisma no longer reads `.env` itself).
+`yarn prisma generate` writes the client to `src/generated/prisma` (gitignored, lint-ignored), which
+the app imports as `../generated/prisma/client.js`. The app connects through the `better-sqlite3`
+driver adapter in `src/utils/db.ts`; the adapter takes a plain file path, so URL parameters
+(`?socket_timeout=...`) are stripped there. Left in, they'd become part of the file name and the bot
+would open a new, empty database.
+
 ## Releases
 
 - Bump `version` in `package.json`, add a `CHANGELOG.md` entry, then push `main` to the `release`

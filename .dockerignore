@@ -5,3 +5,4 @@ dts
 .env
 Dockerfile
 .git
+src/generated

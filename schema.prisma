@@ -1,10 +1,15 @@
+// Generated into src/ (gitignored) and compiled with the rest of the app.
 generator client {
-  provider = "prisma-client-js"
+  provider            = "prisma-client"
+  output              = "./src/generated/prisma"
+  moduleFormat        = "esm"
+  importFileExtension = "js"
 }
 
+// The connection URL lives in prisma.config.ts (CLI: migrations) and
+// src/utils/db.ts (the app, through the better-sqlite3 driver adapter).
 datasource db {
   provider = "sqlite"
-  url      = env("DATABASE_URL")
 }
 
 model Observe {
