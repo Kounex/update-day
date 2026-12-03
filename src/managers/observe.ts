@@ -1,4 +1,4 @@
-import { Prisma, ScrapeLog } from '@prisma/client';
+import { Prisma, ScrapeLog } from '../generated/prisma/client.js';
 import { inject, injectable } from 'inversify';
 import NotifierService from '../services/notifier.js';
 import ScrapeService, { ScrapeTarget } from '../services/scrape.js';

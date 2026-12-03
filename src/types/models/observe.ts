@@ -1,4 +1,4 @@
-import { Observe as PrismaObserve } from '@prisma/client';
+import { Observe as PrismaObserve } from '../../generated/prisma/client.js';
 import { parse } from 'css-what';
 
 export enum ScrapeIntervalType {

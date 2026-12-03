@@ -1,6 +1,6 @@
 {
   "name": "update-day",
-  "version": "0.15.0",
+  "version": "0.16.0",
   "description": "A Discord bot to notify you about website changes",
   "repository": "git@github.com:Kounex/update-day.git",
   "author": "Kounex <r.schramowski@googlemail.com>",
@@ -33,6 +33,7 @@
   },
   "devDependencies": {
     "@release-it/keep-a-changelog": "^8.0.1",
+    "@types/better-sqlite3": "^7",
     "@types/debug": "^4.1.13",
     "@types/node": "^24.19.4",
     "@typescript-eslint/eslint-plugin": "^7.18.0",
@@ -41,7 +42,6 @@
     "eslint-config-xo": "^0.45.0",
     "eslint-config-xo-typescript": "^5.0.0",
     "eslint-plugin-import": "2.32.0",
-    "prisma": "^5.22.0",
     "release-it": "^21.1.3",
     "type-fest": "^5.10.0",
     "typescript": "^5.9.3"
@@ -125,12 +125,16 @@
           "@typescript-eslint/no-explicit-any": "off"
         }
       }
+    ],
+    "ignorePatterns": [
+      "src/generated/**"
     ]
   },
   "dependencies": {
     "@discordjs/builders": "1.15.0",
     "@discordjs/rest": "2.6.3",
-    "@prisma/client": "5.22.0",
+    "@prisma/adapter-better-sqlite3": "7.10.1",
+    "@prisma/client": "7.10.1",
     "css-what": "^8.0.0",
     "debug": "^4.4.3",
     "discord-api-types": "0.38.60",
@@ -143,6 +147,7 @@
     "p-retry": "^9.0.0",
     "patch-package": "^8.0.1",
     "postinstall-postinstall": "^2.1.0",
+    "prisma": "7.10.1",
     "puppeteer": "^25.19.0",
     "read-pkg": "10.1.0",
     "reflect-metadata": "^0.2.2",

@@ -23,7 +23,7 @@ updates:
         update-types: ["patch"]
         patterns: ["*"]
     ignore:
-      # Majors of these are a planned migration (Prisma 5 -> 7), not a refresh;
+      # Majors of these are a planned migration (5 -> 7 done in 0.16.0), not a refresh;
       # see Kounex/it-env templates/container-image/README.md, "Planned migrations".
       - dependency-name: "prisma"
         update-types: ["version-update:semver-major"]

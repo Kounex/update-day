@@ -12,4 +12,9 @@ const createDatabaseUrl = (directory: string) => {
   return url;
 };
 
+// `file:/data/db.sqlite?socket_timeout=10` -> `/data/db.sqlite`: the
+// better-sqlite3 driver adapter takes a plain file path, no URL parameters.
+export const databaseFileFromUrl = (url: string) =>
+  url.replace(/^file:/, '').replace(/\?.*$/, '');
+
 export default createDatabaseUrl;

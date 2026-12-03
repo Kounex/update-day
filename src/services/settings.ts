@@ -1,4 +1,4 @@
-import { Settings } from '@prisma/client';
+import { Settings } from '../generated/prisma/client.js';
 import { injectable } from 'inversify';
 import { prisma } from '../utils/db.js';
 

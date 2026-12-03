@@ -1,4 +1,4 @@
-import { ScrapeLog, Settings } from '@prisma/client';
+import { ScrapeLog, Settings } from '../generated/prisma/client.js';
 import {
   ActionRowBuilder,
   AttachmentBuilder,
