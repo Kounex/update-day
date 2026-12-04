@@ -4,21 +4,15 @@ Discord bot (TypeScript, discord.js, Puppeteer, Prisma/SQLite) that watches web 
 when a phrase disappears or appears or a selector's content changes. What it does, its commands,
 environment variables and the dev setup are in `README.md`; release notes in `CHANGELOG.md`.
 
+The production bot runs from the published image on the maintainer's server. Its deployment notes
+(where it runs, which Discord application, backups, upgrade steps) are kept outside this public
+repo, in the maintainer's fleet docs (`it-env/docs/machines/nas-ops.md`, the `update-day` row).
+
 ## Checks
 
 `yarn check` (typecheck, lint, unit tests). CI (`.github/workflows/check.yml`) runs it on every push
 to `main` and every pull request, plus a real-Chrome smoke test and a fresh-database migration
 inside the built image. Dependabot patch updates merge only once that passes.
-
-## Prisma
-
-Prisma 7 (since 0.16.0): `schema.prisma` + `migrations/` at the root, CLI settings in
-`prisma.config.ts` (`DATABASE_URL` from the environment; Prisma no longer reads `.env` itself).
-`yarn prisma generate` writes the client to `src/generated/prisma` (gitignored, lint-ignored), which
-the app imports as `../generated/prisma/client.js`. The app connects through the `better-sqlite3`
-driver adapter in `src/utils/db.ts`; the adapter takes a plain file path, so URL parameters
-(`?socket_timeout=...`) are stripped there. Left in, they'd become part of the file name and the bot
-would open a new, empty database.
 
 ## Releases
 
@@ -31,11 +25,15 @@ would open a new, empty database.
   with the next normal release.
 - Deployments pin an exact image version, never `latest`.
 
-## Deployment
+## Prisma
 
-The production bot runs from the published image on the maintainer's server. Its deployment notes
-(where it runs, which Discord application, backups, upgrade steps) are kept outside this public
-repo, in the maintainer's fleet docs (`it-env/docs/machines/nas-ops.md`, the `update-day` row).
+Prisma 7 (since 0.16.0): `schema.prisma` + `migrations/` at the root, CLI settings in
+`prisma.config.ts` (`DATABASE_URL` from the environment; Prisma no longer reads `.env` itself).
+`yarn prisma generate` writes the client to `src/generated/prisma` (gitignored, lint-ignored), which
+the app imports as `../generated/prisma/client.js`. The app connects through the `better-sqlite3`
+driver adapter in `src/utils/db.ts`; the adapter takes a plain file path, so URL parameters
+(`?socket_timeout=...`) are stripped there. Left in, they'd become part of the file name and the bot
+would open a new, empty database.
 
 ## Git
 
