@@ -137,7 +137,7 @@
     "@prisma/client": "7.10.1",
     "css-what": "^8.0.0",
     "debug": "^4.4.3",
-    "discord-api-types": "0.38.60",
+    "discord-api-types": "0.38.62",
     "discord.js": "14.28.1",
     "dotenv": "^18.0.10",
     "execa": "^10.2.1",
