@@ -135,7 +135,7 @@
     "@discordjs/rest": "2.6.3",
     "@prisma/adapter-better-sqlite3": "7.10.1",
     "@prisma/client": "7.10.1",
-    "css-what": "^8.0.0",
+    "css-what": "^8.1.0",
     "debug": "^4.4.3",
     "discord-api-types": "0.38.62",
     "discord.js": "14.28.1",
