@@ -148,7 +148,7 @@
     "patch-package": "^8.0.1",
     "postinstall-postinstall": "^2.1.0",
     "prisma": "7.10.1",
-    "puppeteer": "^25.19.0",
+    "puppeteer": "^26.0.0",
     "read-pkg": "10.1.0",
     "reflect-metadata": "^0.2.2",
     "tsx": "4.23.15"
