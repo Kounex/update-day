@@ -137,7 +137,7 @@
     "@prisma/client": "7.10.1",
     "css-what": "^8.1.0",
     "debug": "^4.4.3",
-    "discord-api-types": "0.38.62",
+    "discord-api-types": "0.38.64",
     "discord.js": "14.28.1",
     "dotenv": "^18.0.10",
     "execa": "^10.2.1",
@@ -151,6 +151,6 @@
     "puppeteer": "^26.1.0",
     "read-pkg": "10.1.0",
     "reflect-metadata": "^0.2.2",
-    "tsx": "4.23.15"
+    "tsx": "4.23.16"
   }
 }
