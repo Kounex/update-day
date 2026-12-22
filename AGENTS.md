@@ -35,6 +35,15 @@ driver adapter in `src/utils/db.ts`; the adapter takes a plain file path, so URL
 (`?socket_timeout=...`) are stripped there. Left in, they'd become part of the file name and the bot
 would open a new, empty database.
 
+## TypeScript 7 (blocked upstream, checked 2026-12-22)
+
+Don't merge the TypeScript 7 Dependabot PR on its own:
+
+- `@typescript-eslint/*` crashes on it (`Cannot read properties of undefined (reading 'BarBarToken')`);
+  its newest release (8.77.0) still only accepts TypeScript `<6.1.0`. We are on 7.x of it with
+  ESLint 8, so the lint stack has to move first (typescript-eslint 8+, `eslint-config-xo*`, ESLint).
+- `tsc` then wants an explicit `rootDir` (`./src`) in `tsconfig.json` (TS5011).
+
 ## Git
 
 - Public repo `Kounex/update-day`. `main` is the working branch; `release` only receives pushes
