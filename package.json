@@ -130,7 +130,7 @@
     ]
   },
   "dependencies": {
-    "@discordjs/builders": "1.15.0",
+    "@discordjs/builders": "1.16.0",
     "@discordjs/rest": "2.6.3",
     "@prisma/adapter-better-sqlite3": "7.10.1",
     "@prisma/client": "7.10.1",
