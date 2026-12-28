@@ -137,7 +137,7 @@
     "css-what": "^8.1.0",
     "debug": "^4.4.3",
     "discord-api-types": "0.38.65",
-    "discord.js": "14.28.1",
+    "discord.js": "14.29.0",
     "dotenv": "^18.0.10",
     "execa": "^10.2.1",
     "inversify": "^8.3.1",
